@@ -44,6 +44,8 @@ android_app {
     platform_apis: true,
     privileged: true,
     static_libs: [
+        "SettingsLibCollapsingToolbarBaseActivity",
+        "SettingsLibSettingsTheme",
         "androidx.annotation_annotation",
         "androidx.appcompat_appcompat",
         "androidx.core_core",

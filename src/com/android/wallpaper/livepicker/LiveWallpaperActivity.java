@@ -16,14 +16,15 @@
 
 package com.android.wallpaper.livepicker;
 
-import android.app.ListActivity;
 import android.app.WallpaperInfo;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ListView;
 
-public class LiveWallpaperActivity extends ListActivity {
+import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
+
+public class LiveWallpaperActivity extends CollapsingToolbarBaseActivity {
     private static final int REQUEST_PREVIEW = 100;
 
     private LiveWallpaperListAdapter mAdapter;
@@ -34,7 +35,23 @@ public class LiveWallpaperActivity extends ListActivity {
         setContentView(R.layout.live_wallpaper_base);
 
         mAdapter = new LiveWallpaperListAdapter(this);
-        setListAdapter(mAdapter);
+        ListView listView = findViewById(android.R.id.list);
+        View emptyView = findViewById(android.R.id.empty);
+        if (emptyView != null) {
+            listView.setEmptyView(emptyView);
+        }
+        listView.setNestedScrollingEnabled(true);
+        listView.setAdapter(mAdapter);
+        listView.setOnItemClickListener((parent, view, position, id) -> {
+            LiveWallpaperListAdapter.LiveWallpaperInfo wallpaperInfo =
+                    (LiveWallpaperListAdapter.LiveWallpaperInfo) mAdapter.getItem(position);
+            final WallpaperInfo info = wallpaperInfo.info;
+            if (info != null) {
+                Intent preview = new Intent(this, LiveWallpaperPreview.class);
+                preview.putExtra(LiveWallpaperPreview.EXTRA_LIVE_WALLPAPER_INFO, info);
+                startActivityForResult(preview, REQUEST_PREVIEW);
+            }
+        });
     }
 
     @Override
@@ -48,17 +65,4 @@ public class LiveWallpaperActivity extends ListActivity {
             }
         }
     }
-
-    @Override
-    protected void onListItemClick(ListView l, View v, int position, long id) {
-        LiveWallpaperListAdapter.LiveWallpaperInfo wallpaperInfo =
-                (LiveWallpaperListAdapter.LiveWallpaperInfo) mAdapter.getItem(position);
-        final WallpaperInfo info = wallpaperInfo.info;
-        if (info != null) {
-            Intent preview = new Intent(this, LiveWallpaperPreview.class);
-            preview.putExtra(LiveWallpaperPreview.EXTRA_LIVE_WALLPAPER_INFO, info);
-            startActivityForResult(preview, REQUEST_PREVIEW);
-        }
-    }
-
 }

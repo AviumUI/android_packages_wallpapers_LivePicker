@@ -446,8 +446,8 @@ public class LiveWallpaperPreview extends Activity {
 
     public void setLiveWallpaper(final View v) {
         final Context themedContext = new ContextThemeWrapper(this /* base */,
-                android.R.style.Theme_DeviceDefault_Settings);
-        new AlertDialog.Builder(themedContext)
+                R.style.AlertDialogStyle);
+        new AlertDialog.Builder(themedContext, R.style.AlertDialogStyle)
                 .setTitle(R.string.set_live_wallpaper)
                 .setAdapter(new WallpaperTargetAdapter(themedContext),
                         (dialog, which) -> {
